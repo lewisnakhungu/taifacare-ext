@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "TaifaCare Nurse Suite",
+  "version": "1.0.0",
+  "description": "Fast, clean full-screen nursing workspace for OpenMRS 3.x / KenyaEMR (Ward Board, Patient Snapshot, Safe Ordering & eMAR)",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "nurse-suite@taifacare.org",
+      "strict_min_version": "109.0"
+    }
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://fbo-taifacare.dha.go.ke/*",
+    "https://*.dha.go.ke/*",
+    "https://*.hmislocal.org/*",
+    "http://localhost/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://fbo-taifacare.dha.go.ke/*",
+        "https://*.dha.go.ke/*",
+        "https://*.hmislocal.org/*",
+        "http://localhost/openmrs/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icon.png"],
+      "matches": [
+        "https://fbo-taifacare.dha.go.ke/*",
+        "https://*.dha.go.ke/*",
+        "https://*.hmislocal.org/*",
+        "http://localhost/*"
+      ]
+    }
+  ],
+  "icons": {
+    "128": "icon.png"
+  }
+}
